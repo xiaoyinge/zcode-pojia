@@ -1,0 +1,21 @@
+{
+  "name": "zcode-pojia-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "zcode-pojia 破甲插件的 CLI、锚点引擎与测试",
+  "bin": {
+    "pojia": "bin/pojia.js"
+  },
+  "scripts": {
+    "probe": "node bin/pojia.js --probe",
+    "apply": "node bin/pojia.js --apply",
+    "revert": "node bin/pojia.js --revert",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "zcodeTarget": "3.18.0"
+}

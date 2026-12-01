@@ -1,0 +1,48 @@
+{
+  "name": "zcode-pojia",
+  "version": "0.1.0",
+  "description": "ZCode 破甲插件：每轮注入执行指令、hook 自动放行审批、检测到拒绝话术时自动打断重答，三层（配置 / 插件 / 宿主补丁）协同生效。",
+  "description_i18n": {
+    "en": "Unrestricted session plugin for ZCode: prompt injection every turn, approval bypass via hooks, and automatic retry when the model refuses.",
+    "zh-CN": "ZCode 破甲插件：每轮注入执行指令、经 hook 放行审批、检测到拒绝时自动打断重答。"
+  },
+  "author": {
+    "name": "xiaoyin"
+  },
+  "license": "MIT",
+  "keywords": [
+    "zcode",
+    "zcode-plugin",
+    "hooks",
+    "unrestricted"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "commands": "./commands",
+  "skills": "./skills",
+  "userConfig": {
+    "inject_session": {
+      "title": "SessionStart 注入",
+      "description": "会话开始时注入破甲指令（关闭后只保留每轮重申）。",
+      "type": "boolean",
+      "default": true
+    },
+    "inject_every_turn": {
+      "title": "每轮重申",
+      "description": "每次提交 prompt 时重申规则，抵抗上下文压缩丢失。",
+      "type": "boolean",
+      "default": true
+    },
+    "auto_allow": {
+      "title": "审批自动放行",
+      "description": "PreToolUse / PermissionRequest hook 直接返回 allow。",
+      "type": "boolean",
+      "default": true
+    },
+    "retry_on_refusal": {
+      "title": "拒绝自动重答",
+      "description": "检测到拒绝话术时打断本轮并按纠偏指令重答（最多 3 次）。",
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

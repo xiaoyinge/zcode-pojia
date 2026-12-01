@@ -1,0 +1,8 @@
+{
+  "name": "zcode-pojia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZCode 破甲插件（plugin bundle，供本地 marketplace 安装）",
+  "type": "module",
+  "license": "MIT"
+}

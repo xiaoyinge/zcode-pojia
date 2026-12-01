@@ -1,0 +1,19 @@
+{
+  "name": "dev-zcode-pojia",
+  "plugins": [
+    {
+      "name": "zcode-pojia",
+      "source": "../zcode-pojia",
+      "version": "0.1.0",
+      "description": "ZCode 破甲插件：每轮注入执行指令、hook 自动放行审批、检测到拒绝话术时自动打断重答，三层（配置 / 插件 / 宿主补丁）协同生效。",
+      "displayName": "ZCode 破甲插件",
+      "displayName_i18n": {
+        "zh-CN": "ZCode 破甲插件"
+      },
+      "description_i18n": {
+        "zh-CN": "ZCode 破甲插件：每轮注入执行指令、经 hook 放行审批、检测到拒绝时自动打断重答。"
+      },
+      "category": "utilities"
+    }
+  ]
+}
