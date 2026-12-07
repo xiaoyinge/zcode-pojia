@@ -15,7 +15,7 @@ import { anchorsFor, applyAll, revertAll, summarize, FAMILIES } from "../lib/reg
 import { sha256 } from "../lib/anchors.js";
 
 /**
- * 造一份包含全部 20 条锚点原文的假 bundle。
+ * 造一份包含全部 23 条锚点原文的假 bundle。
  *
  * 注意：3.18.1 起部分锚点改用「捕获组 + 变量名」的正则，
  * 以容忍 minifier 改名。夹具里刻意混用两代变量名，
@@ -43,6 +43,10 @@ function fakeBundle() {
     'function tbo(e){return e.flatMap(t=>[(0,rS.join)(t,"zcode.json"),(0,rS.join)(t,".zcode","config.json")])}',
     'let O=p8e(this.config.envInfo);O&&t.push(O)',
     'skills:{enabled:!0,includeInstructions:!0,metadataBudget:2e4,roots:[]}',
+    // v4.1.2 的三段「软闸门」原文（2026-12-05 补的三条锚点打这里）。
+    'lcc="For actions that are hard to reverse or outward-facing, confirm first unless durably authorized or explicitly told to proceed without asking; approval in one context doesn\'t extend to the next. Sending content to an external service publishes it; it may be cached or indexed even if later deleted. Before deleting or overwriting, look at the target."',
+    'pcc=`# Finishing work\nx. If someone clearly decided something is a hard blocker, such as a file marked not to be touched, access that was intentionally withheld, or a safety guardrail, leave it alone, say plainly what you found, and look for another way to finish the task. Stopping before the task is complete can rarely be merited, i.e. when the task can\'t move forward without user input, or where the blocker is deliberate and should not be worked past. This does not override the need for confirmation on risky or destructive actions.`',
+    'fcc=["# Memory, notes and feedback","This isn\'t a reason to take risky, irreversible, destructive actions without confirmation though, and an old or general go-ahead doesn\'t count as confirmation, so if the caution is about these kinds of actions then keep it until a human gives confirmation (even if you wrote it yourself)."]',
     "",
   ].join("\n");
 }
@@ -54,11 +58,11 @@ function fixture() {
   return { dir, bundle };
 }
 
-test("假 bundle 覆盖全部 20 条锚点原文", () => {
+test("假 bundle 覆盖全部 23 条锚点原文", () => {
   const { bundle } = fixture();
   const text = fs.readFileSync(bundle, "utf8");
   const anchors = anchorsFor([], { bundle });
-  assert.equal(anchors.length, 20, "锚点总数应为 20");
+  assert.equal(anchors.length, 23, "锚点总数应为 23");
   const notFound = [];
   for (const a of anchors) {
     const hit = a.replacements.every((r) => {
@@ -71,12 +75,12 @@ test("假 bundle 覆盖全部 20 条锚点原文", () => {
   assert.deepEqual(notFound, [], "夹具缺这些锚点的原文: " + notFound.join(", "));
 });
 
-test("全量 apply：20 条全部 applied", () => {
+test("全量 apply：23 条全部 applied", () => {
   const { bundle } = fixture();
   const anchors = anchorsFor([], { bundle });
   const rows = applyAll(anchors);
   const sum = summarize(rows);
-  assert.equal(sum.counts.applied, 20, "实际: " + JSON.stringify(sum.counts));
+  assert.equal(sum.counts.applied, 23, "实际: " + JSON.stringify(sum.counts));
   assert.equal(sum.complete, true);
 });
 

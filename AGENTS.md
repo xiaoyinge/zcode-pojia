@@ -43,7 +43,7 @@ ZCode 破甲插件（`zcode-pojia`）的锚点补丁工具链。本文件描述�
 # 依赖：无外部依赖，只用 Node 内置模块
 node --version   # 需 >= 18
 
-# 测试（91 项）
+# 测试（75 项）
 node --test test/*.test.mjs
 
 # 探测状态（只读，绝不写盘）
@@ -78,7 +78,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\pojia-inject.ps1 -Revert
 - 改锚点前先 `node bin/pojia.js --probe` 确认当前状态。
 - 改完 `zcode.cjs` 必须跑 `node --check` 验证语法。
 - 验证还原：`--revert` 后 SHA256 必须与 `baseline/` 里的原始副本一致。
-- 每轮改动后跑 `node --test test/*.test.mjs`，确认 91 项全过。
+- 每轮改动后跑 `node --test test/*.test.mjs`，确认 75 项全过。
 
 ## 代码约定
 

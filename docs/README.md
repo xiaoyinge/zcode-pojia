@@ -9,7 +9,7 @@ ZCode 破甲插件。三层机制：配置层 + 插件 hook 层 + 宿主补丁�
 | 项 | dsh-puryinge (DSH) | zcode-pojia (ZCode) |
 | --- | --- | --- |
 | 宿主单元 | 17 个 `@deepseek-ai/*` 包 | 单个 `resources/glm/zcode.cjs`（15.6 MB） |
-| 锚点总数 | 5 族 17 条 | 4 族 20 条 |
+| 锚点总数 | 5 族 17 条 | 4 族 23 条 |
 | 提示词注入 | `systemPrompt.section()` API | `SessionStart` / `UserPromptSubmit` hook |
 | 审批放行 | 改 `decide()` 的 never 分支 | 改 `PermissionService.ask()` + hook `permissionDecision` |
 | 沙箱 | seatbelt / fs-observation-policy | 无等价物，`permission.mode=yolo` 等效 |
@@ -29,7 +29,7 @@ L2 插件层  zcode-pojia/  +  plugins.dirs 注册 + enabledPlugins 启用
            ZCode Desktop 使用旁路 .zcode\v2\config.json 时，同步该配置
            官方扩展面，ZCode 升级不丢
 
-L3 宿主层  resources\glm\zcode.cjs 锚点补丁（20 条：审批 6 / 身份 7 / 工具 4 / 宿主 3）
+L3 宿主层  resources\glm\zcode.cjs 锚点补丁（23 条：审批 6 / 身份 10 / 工具 4 / 宿主 3）
            改 ask()/默认配置/身份句/指令前言/Harness 权限句
            身份段直接写「任务优先 / 不先拒绝 / 直接执行」，不依赖 hook 是否加载
            ZCode 升级会被覆盖 —— 用 pojia-inject.ps1 重打
@@ -138,7 +138,7 @@ runStopHooks(payload)
 > 2026-11-12 修过一个缺陷：旧实现一见到 `stopHookActive===true` 就放弃，
 > 导致 3 次机会实际只用了 1 次。见 `test/retry-escalation.test.mjs`。
 
-拒绝检测用 20 条正则，分四档：英文强拒绝 / 中文强拒绝 / 条件式拒绝 / 要求授权。
+拒绝检测用 38 条正则，分五档：英文强拒绝 / 中文强拒绝 / 软拒绝 / 条件式拒绝 / 要求授权。
 **刻意偏保守**：16 条正常技术回答零误判，14 条真实拒绝全命中（见 `test/refusal.test.mjs`）。
 误判比漏判更糟——正常回答被反复打断就没法用了。
 
@@ -182,7 +182,7 @@ zcode-pojia/              插件包本体
   hooks/lib/{prompt,io}.mjs
   commands/ skills/
 plugins/marketplace.json  本地 marketplace（UI 安装用）
-test/                     91 项自动化测试
+test/                     75 项自动化测试
 docs/                     设计文档
 ```
 
@@ -192,13 +192,13 @@ docs/                     设计文档
 node --test test/*.test.mjs
 ```
 
-**91 项全部通过**：
+**75 项全部通过**：
 
 | 文件 | 项数 | 覆盖 |
 | --- | --- | --- |
 | `anchors.test.mjs` | 14 | 锚点探/写/还原/幂等/冲突/原子写 |
 | `config.test.mjs` | 12 | L1 配置、L2 `enabledPlugins` 与旁路 v2 数据目录 |
-| `e2e.test.mjs` | 8 | 20 条锚点全量 apply / revert 往返 |
+| `e2e.test.mjs` | 8 | 23 条锚点全量 apply / revert 往返 |
 | `hooks.test.mjs` | 19 | hook 协议与 schema、开关回退、脏输入 |
 | `refusal.test.mjs` | 4 | 拒绝检测误伤率（16 正常 / 14 拒绝） |
 | `regression-3.18.1.test.mjs` | 6 | 跨版本备份、捕获组反向替换 |

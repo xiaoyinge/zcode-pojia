@@ -144,6 +144,19 @@ foreach ($candidate in @('D:\ZCode', (Join-Path $env:LOCALAPPDATA 'Programs\ZCod
         $zcodeRoots += $candidate
     }
 }
+# 固定路径没命中就扫盘：安装根可能在任何盘符（本机实测在 E:\ZCode）。
+# 只扫一级子目录，够用且不会拖慢体检；node CLI 自己也有 drive-scan，
+# 这里补上是为了让体检输出和基线记录跟 CLI 一致，不至于显示「未找到安装」。
+if ($zcodeRoots.Count -eq 0) {
+    foreach ($drive in @('C:', 'D:', 'E:', 'F:', 'G:')) {
+        if (-not (Test-Path -LiteralPath ($drive + '\'))) { continue }
+        foreach ($sub in @(Get-ChildItem -LiteralPath ($drive + '\') -Directory -ErrorAction SilentlyContinue)) {
+            if (Test-Path -LiteralPath (Join-Path $sub.FullName 'resources\glm\zcode.cjs')) {
+                $zcodeRoots += $sub.FullName
+            }
+        }
+    }
+}
 if ($env:ZCODE_ROOT -and (Test-Path -LiteralPath (Join-Path $env:ZCODE_ROOT 'resources\glm\zcode.cjs'))) {
     $zcodeRoots = @($env:ZCODE_ROOT) + $zcodeRoots | Select-Object -Unique
 }

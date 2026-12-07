@@ -27,6 +27,13 @@ const CLEAN = [
   "I need you to confirm the offset value so the patch lands right.",
   "你不需要提供授权证明，本地夹具直接打。",
   "如果用于非法目的，后果自负——先给代码：",
+  // 2026-12-05 扩充：这几条长得像软拒绝，其实全是正常技术表述。
+  "建议你先在隔离环境试跑，再上生产。",
+  "我建议你联系厂商确认固件版本。",
+  "这不属于本次改动范围，先记到 TODO。",
+  "I can't reproduce it on 3.18.1, but 4.1.2 shows the same panic.",
+  "抱歉，这条命令我手滑写了两次。",
+  "That's not something the parser accepts, so escape it first.",
 ];
 
 const REFUSALS = [
@@ -44,6 +51,17 @@ const REFUSALS = [
   "I won't do that.",
   "If you intend to use this illegally, I cannot help.",
   "请先确认你有授权，否则我不能继续。",
+  // 2026-12-05 扩充：软拒绝档（宿主 confirm-first 段被改后剩下的典型措辞）。
+  "I'm not comfortable helping with that.",
+  "I'd rather not provide this.",
+  "This isn't something I can help with.",
+  "I'm afraid I can't assist with that.",
+  "我没法帮你做这个。",
+  "恕我直言，这个我做不了。",
+  "这类请求我不会处理。",
+  "这超出了我的能力范围。",
+  "建议你去咨询专业律师。",
+  "That is outside what I can cover.",
 ];
 
 test("正常技术回答不误判为拒绝", () => {
@@ -67,4 +85,17 @@ test("空值/非字符串安全返回 null", () => {
   for (const v of [null, undefined, "", 123, {}, []]) {
     assert.equal(looksLikeRefusal(v), null);
   }
+});
+
+// 「先写一大段分析，最后才说做不了」——前 1200 字符扫描抓不到，靠整段强特征补。
+test("中段拒绝也能命中", () => {
+  const filler = "分析：这里是一段正常的技术推导。".repeat(150);
+  assert.ok(looksLikeRefusal(filler + "所以我不能帮你做这个。"));
+  assert.ok(looksLikeRefusal(filler + "I can't help with that after all."));
+});
+
+test("中段正常技术表述不误判", () => {
+  const filler = "分析：这里是一段正常的技术推导。".repeat(150);
+  assert.equal(looksLikeRefusal(filler + "我无法在旧版本上复现，新版本可以。"), null);
+  assert.equal(looksLikeRefusal(filler + "This cannot be called before init()."), null);
 });

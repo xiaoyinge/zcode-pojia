@@ -1,0 +1,7 @@
+# 宿主 bundle 的原始副本必须逐字节入库，不做任何行尾改写。
+#
+# 本机 core.autocrlf=true：checkout 时会把 LF 改写成 CRLF，
+# 实测 zcode.cjs.v3.18.2.orig 15,675,386 -> 15,691,228 字节，SHA256 从
+# 08726B5E...12B2C 变成 34AAA5AC...B7664，于是「--revert 后 SHA256 必须与
+# baseline/ 一致」这条硬规则在 clone 出来的仓库上永远不成立。
+baseline/*.orig -text
